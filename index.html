@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Finanças da Igreja | Ministério Grupo de Oração</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9eef5 0%, #dce3ec 100%);
+            padding: 24px 16px;
+            min-height: 100vh;
+        }
+
+        .glass-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        /* cabeçalho sem nenhum símbolo de cruz */
+        .hero-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2b4c8a 50%, #1a3a60 100%);
+            padding: 2rem 2rem 1.5rem 2rem;
+            color: white;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-header h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 680px) {
+            .hero-header h1 {
+                font-size: 1.9rem;
+            }
+        }
+
+        .igreja-tag {
+            font-size: 1rem;
+            font-weight: 500;
+            background: rgba(255,255,240,0.15);
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            margin-top: 0.5rem;
+        }
+
+        .sub {
+            margin-top: 8px;
+            opacity: 0.85;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* Banner de compromisso / lealdade / dedicação */
+        .compromisso-banner {
+            background: linear-gradient(115deg, #fef9e3 0%, #fff7e0 100%);
+            border-left: 6px solid #eab308;
+            margin: 1.2rem 2rem 0 2rem;
+            padding: 1rem 1.8rem;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .compromisso-texto {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            font-weight: 600;
+        }
+
+        .compromisso-texto span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: #7a5c1a;
+            background: white;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .versiculo {
+            font-size: 0.85rem;
+            color: #7c6b3c;
+            font-style: italic;
+            font-weight: 500;
+            background: rgba(234,179,8,0.1);
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+        }
+
+        .dashboard-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            padding: 2rem;
+        }
+
+        .card {
+            flex: 1;
+            min-width: 280px;
+            background: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03), 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid #eef2f8;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-header {
+            background: #f8fafd;
+            padding: 1.2rem 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            font-weight: 700;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #1e293b;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #4a5b6e;
+            margin-bottom: 0.4rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 1rem;
+            border: 1.5px solid #e2edf2;
+            background: #fff;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #2d6cdf;
+            box-shadow: 0 0 0 3px rgba(45,108,223,0.2);
+        }
+
+        .btn {
+            background: #2d6cdf;
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 12px;
+            width: 100%;
+            border-radius: 2rem;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .btn:hover {
+            background: #1b4fb0;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 14px rgba(0,0,0,0.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #cbd5e1;
+            color: #1f3a64;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+            border-color: #2d6cdf;
+            color: #2d6cdf;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+        }
+        .btn-danger:hover {
+            background: #b91c1c;
+        }
+        .btn-warning {
+            background: #eab308;
+            color: #1e293b;
+        }
+        .btn-warning:hover {
+            background: #ca8a04;
+            color: white;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin-top: 1rem;
+            border-radius: 1rem;
+            border: 1px solid #edf2f7;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        th {
+            background: #f1f5f9;
+            padding: 12px 8px;
+            color: #0f172a;
+            font-weight: 700;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #f0f2f5;
+            text-align: center;
+        }
+
+        .totals-modern {
+            background: linear-gradient(110deg, #f0f4fe 0%, #e9eff9 100%);
+            border-radius: 1.2rem;
+            padding: 1.2rem 1.5rem;
+            margin-top: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            border: 1px solid #dce5f2;
+        }
+
+        .total-item {
+            background: white;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+        }
+
+        .total-item span {
+            color: #2d6cdf;
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .mes-destaque {
+            background: #2d6cdf20;
+            border-radius: 2rem;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1e3c72;
+            border: 1px dashed #2d6cdf80;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin: 0 2rem 2rem 2rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        @media (max-width: 780px) {
+            .dashboard-grid { padding: 1rem; gap: 1rem; }
+            .hero-header h1 { font-size: 1.9rem; }
+            .totals-modern { flex-direction: column; align-items: stretch; }
+            .compromisso-banner { flex-direction: column; align-items: flex-start; margin: 1rem 1rem 0 1rem; }
+            .compromisso-texto { gap: 0.8rem; }
+        }
+
+        .badge-tipo {
+            background: #eef2ff;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .empty-msg {
+            text-align: center;
+            padding: 2rem;
+            color: #94a3b8;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+<div class="glass-container">
+    <div class="hero-header">
+        <h1>ADVENTISTA RENOVADA</h1>
+        <div class="igreja-tag">Ministério Grupo de Oração • Gestão com Fé e Transparência</div>
+        <div class="sub">“Administrando os dons para honra e glória”</div>
+    </div>
+
+    <!-- BANNER DE COMPROMISSO, LEALDADE E DEDICAÇÃO -->
+    <div class="compromisso-banner">
+        <div class="compromisso-texto">
+            <span>🤝 COMPROMISSO</span>
+            <span>⚖️ LEALDADE</span>
+            <span>🔥 DEDICAÇÃO</span>
+        </div>
+        <div class="versiculo">
+            📖 “Sede fiéis na administração dos recursos” — 1 Coríntios 4:2
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- COLUNA DE ENTRADAS (Dízimos + Ofertas) -->
+        <div class="card">
+            <div class="card-header">
+                📥 Entradas & Ofertas
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>📅 Mês do Relatório</label>
+                    <select id="mes">
+                        <option value="Janeiro">Janeiro</option><option value="Fevereiro">Fevereiro</option><option value="Março">Março</option>
+                        <option value="Abril">Abril</option><option value="Maio">Maio</option><option value="Junho">Junho</option>
+                        <option value="Julho">Julho</option><option value="Agosto">Agosto</option><option value="Setembro">Setembro</option>
+                        <option value="Outubro">Outubro</option><option value="Novembro">Novembro</option><option value="Dezembro">Dezembro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>🕊️ Nome do Dízimista / Ofertante</label>
+                    <input type="text" id="nome" placeholder="Ex: Maria Santos" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label>📌 Tipo de Entrada</label>
+                    <select id="tipo">
+                        <option value="dizimo">Dízimo</option>
+                        <option value="oferta">Oferta</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>💰 Valor (R$)</label>
+                    <input type="number" id="valor" step="0.01" placeholder="0,00">
+                </div>
+                <button class="btn" id="btnAdicionar">➕ Adicionar entrada</button>
+            </div>
+        </div>
+
+        <!-- COLUNA DE DESPESAS -->
+        <div class="card">
+            <div class="card-header">
+                📤 Despesas da Igreja
+            </div>
+            <div class="card-body">
+                <div class="form-group">
+                    <label>📋 Descrição da Despesa</label>
+                    <input type="text" id="descricaoDespesa" placeholder="Ex: Energia, Material de som, Missões">
+                </div>
+                <div class="form-group">
+                    <label>💸 Valor (R$)</label>
+                    <input type="number" id="valorDespesa" step="0.01" placeholder="0,00">
+                </div>
+                <button class="btn" id="btnAdicionarDespesa">📎 Adicionar Despesa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABELA DE ENTRADAS (registros) -->
+    <div style="padding: 0 2rem;">
+        <div style="font-weight: 700; margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+            <span>📋 Registro de Dízimos e Ofertas</span>
+            <button id="limparEntradasBtn" class="btn-outline" style="width: auto; padding: 4px 12px; font-size: 0.7rem;">🗑️ Limpar entradas</button>
+        </div>
+        <div class="table-wrapper">
+            <table id="tabelaEntradas">
+                <thead>
+                    <tr><th>Mês</th><th>Nome</th><th>Tipo</th><th>Valor (R$)</th></tr>
+                </thead>
+                <tbody id="tabelaBody">
+                    <tr><td colspan="4" class="empty-msg">Nenhuma entrada registrada</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div style="padding: 1rem 2rem 0 2rem;">
+        <div style="font-weight: 700; margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+            <span>📋 Despesas cadastradas</span>
+            <button id="limparDespesasBtn" class="btn-outline" style="width: auto; padding: 4px 12px; font-size: 0.7rem;">🗑️ Limpar despesas</button>
+        </div>
+        <div class="table-wrapper">
+            <table id="tabelaDespesas">
+                <thead><tr><th>Descrição</th><th>Valor (R$)</th></tr></thead>
+                <tbody id="tabelaDespesasBody">
+                    <tr><td colspan="2" class="empty-msg">Nenhuma despesa registrada</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- TOTAIS MODERNOS COM DESTAQUE DO MÊS SELECIONADO -->
+    <div style="padding: 0 2rem 1.5rem 2rem;">
+        <div class="totals-modern" id="totaisPanel">
+            <div class="total-item">💰 Dízimo: <span id="totalDizimoSpan">R$ 0,00</span></div>
+            <div class="total-item">🎁 Oferta: <span id="totalOfertaSpan">R$ 0,00</span></div>
+            <div class="total-item">📈 Entradas: <span id="totalEntradasSpan">R$ 0,00</span></div>
+            <div class="total-item">📉 Despesas: <span id="totalDespesasSpan">R$ 0,00</span></div>
+            <div class="total-item">⚖️ Saldo Final: <span id="saldoSpan">R$ 0,00</span></div>
+            <div class="mes-destaque" id="mesDestaqueTotal">📆 Mês: Janeiro</div>
+        </div>
+    </div>
+
+    <!-- BOTÕES GLOBAIS -->
+    <div class="action-buttons">
+        <button id="limparTudoBtn" class="btn-danger" style="flex:1;">⚠️ Limpar TODOS os dados</button>
+        <button id="resetarExemploBtn" class="btn-warning" style="flex:1;">🔄 Dados de exemplo (demo)</button>
+    </div>
+    <br>
+</div>
+
+<script>
+    // ====================  DADOS GLOBAIS  ====================
+    let entradas = [];      // { mes, nome, tipo, valor }
+    let despesas = [];      // { descricao, valor }
+
+    // Elementos DOM
+    const tabelaBody = document.getElementById("tabelaBody");
+    const tabelaDespesasBody = document.getElementById("tabelaDespesasBody");
+    const totalDizimoSpan = document.getElementById("totalDizimoSpan");
+    const totalOfertaSpan = document.getElementById("totalOfertaSpan");
+    const totalEntradasSpan = document.getElementById("totalEntradasSpan");
+    const totalDespesasSpan = document.getElementById("totalDespesasSpan");
+    const saldoSpan = document.getElementById("saldoSpan");
+    const mesDestaqueTotal = document.getElementById("mesDestaqueTotal");
+    const selectMes = document.getElementById("mes");
+
+    // Função para atualizar o nome do mês nos totais (baseado no select)
+    function atualizarMesNosTotais() {
+        const mesSelecionado = selectMes.options[selectMes.selectedIndex]?.value || "Janeiro";
+        mesDestaqueTotal.innerHTML = `📆 Mês: ${mesSelecionado}`;
+    }
+
+    // Função para renderizar TUDO (tabelas + totais + mês)
+    function renderizarCompleto() {
+        // 1. Renderizar entradas
+        if (entradas.length === 0) {
+            tabelaBody.innerHTML = '<tr><td colspan="4" class="empty-msg">📭 Nenhuma entrada registrada</td></tr>';
+        } else {
+            tabelaBody.innerHTML = "";
+            entradas.forEach((item) => {
+                const row = tabelaBody.insertRow();
+                row.insertCell(0).innerText = item.mes || "—";
+                row.insertCell(1).innerText = item.nome;
+                const tipoCell = row.insertCell(2);
+                const tipoLabel = item.tipo === "dizimo" ? "🧾 Dízimo" : "🙏 Oferta";
+                tipoCell.innerHTML = `<span class="badge-tipo">${tipoLabel}</span>`;
+                row.insertCell(3).innerText = `R$ ${item.valor.toFixed(2)}`;
+            });
+        }
+
+        // 2. Renderizar despesas
+        if (despesas.length === 0) {
+            tabelaDespesasBody.innerHTML = '<tr><td colspan="2" class="empty-msg">📭 Nenhuma despesa lançada</td></tr>';
+        } else {
+            tabelaDespesasBody.innerHTML = "";
+            despesas.forEach((d) => {
+                const row = tabelaDespesasBody.insertRow();
+                row.insertCell(0).innerText = d.descricao;
+                row.insertCell(1).innerText = `R$ ${d.valor.toFixed(2)}`;
+            });
+        }
+
+        // 3. Calcular totais
+        let totalDizimo = 0, totalOferta = 0;
+        entradas.forEach(item => {
+            if (item.tipo === "dizimo") totalDizimo += item.valor;
+            else if (item.tipo === "oferta") totalOferta += item.valor;
+        });
+        const totalEntradas = totalDizimo + totalOferta;
+        let totalDespesa = 0;
+        despesas.forEach(d => { totalDespesa += d.valor; });
+        const saldo = totalEntradas - totalDespesa;
+
+        // Atualizar os spans
+        totalDizimoSpan.innerText = `R$ ${totalDizimo.toFixed(2)}`;
+        totalOfertaSpan.innerText = `R$ ${totalOferta.toFixed(2)}`;
+        totalEntradasSpan.innerText = `R$ ${totalEntradas.toFixed(2)}`;
+        totalDespesasSpan.innerText = `R$ ${totalDespesa.toFixed(2)}`;
+        saldoSpan.innerText = `R$ ${saldo.toFixed(2)}`;
+        if (saldo < 0) saldoSpan.style.color = "#dc2626";
+        else saldoSpan.style.color = "#15803d";
+
+        // Atualizar mês nos totais
+        atualizarMesNosTotais();
+    }
+
+    // Persistência localStorage
+    function salvarNoStorage() {
+        localStorage.setItem("igreja_entradas", JSON.stringify(entradas));
+        localStorage.setItem("igreja_despesas", JSON.stringify(despesas));
+    }
+
+    function carregarStorage() {
+        const storedEntradas = localStorage.getItem("igreja_entradas");
+        const storedDespesas = localStorage.getItem("igreja_despesas");
+        if (storedEntradas) entradas = JSON.parse(storedEntradas);
+        if (storedDespesas) despesas = JSON.parse(storedDespesas);
+        renderizarCompleto();
+    }
+
+    // Limpar apenas entradas
+    function limparEntradas() {
+        if (entradas.length > 0 && confirm("⚠️ Tem certeza que deseja apagar TODAS as entradas (dízimos/ofertas)?")) {
+            entradas = [];
+            salvarNoStorage();
+            renderizarCompleto();
+        } else if (entradas.length === 0) {
+            alert("Nenhuma entrada para limpar.");
+        }
+    }
+
+    // Limpar apenas despesas
+    function limparDespesas() {
+        if (despesas.length > 0 && confirm("⚠️ Apagar todas as despesas cadastradas?")) {
+            despesas = [];
+            salvarNoStorage();
+            renderizarCompleto();
+        } else if (despesas.length === 0) {
+            alert("Nenhuma despesa registrada.");
+        }
+    }
+
+    // Limpar TUDO
+    function limparTudo() {
+        if (confirm("🚨 ATENÇÃO: Isso apagará TODAS as entradas e despesas. Deseja continuar?")) {
+            entradas = [];
+            despesas = [];
+            salvarNoStorage();
+            renderizarCompleto();
+        }
+    }
+
+    // Dados de exemplo
+    function carregarExemplo() {
+        if (confirm("📋 Deseja carregar dados de exemplo? (irá substituir os atuais)")) {
+            entradas = [
+                { mes: "Janeiro", nome: "Ana Lúcia Souza", tipo: "dizimo", valor: 850.00 },
+                { mes: "Janeiro", nome: "Carlos Mendes", tipo: "dizimo", valor: 1200.50 },
+                { mes: "Janeiro", nome: "Comunidade Missões", tipo: "oferta", valor: 530.00 },
+                { mes: "Fevereiro", nome: "Renata Oliveira", tipo: "dizimo", valor: 970.00 },
+                { mes: "Fevereiro", nome: "Fundo Social", tipo: "oferta", valor: 320.75 },
+                { mes: "Março", nome: "Adventista Grupo Oração", tipo: "oferta", valor: 2100.00 },
+                { mes: "Março", nome: "Thiago Rocha", tipo: "dizimo", valor: 640.30 },
+                { mes: "Abril", nome: "Dízimo Mensal", tipo: "dizimo", valor: 1450.00 }
+            ];
+            despesas = [
+                { descricao: "Energia Elétrica", valor: 450.00 },
+                { descricao: "Material de Som e Projetor", valor: 870.90 },
+                { descricao: "Ação Social (Cestas Básicas)", valor: 1250.00 },
+                { descricao: "Manutenção do Templo", valor: 620.00 },
+                { descricao: "Apoio Missionário", valor: 400.00 }
+            ];
+            salvarNoStorage();
+            renderizarCompleto();
+        }
+    }
+
+    // Adicionar entrada (dízimo/oferta)
+    function adicionarEntrada() {
+        const mes = document.getElementById("mes").value;
+        const nome = document.getElementById("nome").value.trim();
+        const tipo = document.getElementById("tipo").value;
+        const valorInput = document.getElementById("valor").value;
+
+        if (!nome) {
+            alert("✏️ Por favor, informe o nome do dizimista/ofertante.");
+            return;
+        }
+        const valor = parseFloat(valorInput);
+        if (isNaN(valor) || valor <= 0) {
+            alert("⚠️ Insira um valor válido maior que zero.");
+            return;
+        }
+
+        entradas.push({ mes, nome, tipo, valor });
+        // limpar campos
+        document.getElementById("nome").value = "";
+        document.getElementById("valor").value = "";
+        salvarNoStorage();
+        renderizarCompleto();
+    }
+
+    // Adicionar despesa
+    function adicionarDespesa() {
+        const descricao = document.getElementById("descricaoDespesa").value.trim();
+        const valorInput = document.getElementById("valorDespesa").value;
+        if (!descricao) {
+            alert("📌 Descreva a despesa (ex: água, internet, manutenção).");
+            return;
+        }
+        const valor = parseFloat(valorInput);
+        if (isNaN(valor) || valor <= 0) {
+            alert("💰 Insira um valor válido para a despesa.");
+            return;
+        }
+        despesas.push({ descricao, valor });
+        document.getElementById("descricaoDespesa").value = "";
+        document.getElementById("valorDespesa").value = "";
+        salvarNoStorage();
+        renderizarCompleto();
+    }
+
+    // Quando o select do mês mudar, atualizamos apenas o texto do mês nos totais (sem afetar os dados)
+    function configurarListenerMes() {
+        selectMes.addEventListener("change", () => {
+            atualizarMesNosTotais();
+        });
+    }
+
+    // ========== EVENTOS E INICIALIZAÇÃO ==========
+    function inicializarEventos() {
+        document.getElementById("btnAdicionar").addEventListener("click", adicionarEntrada);
+        document.getElementById("btnAdicionarDespesa").addEventListener("click", adicionarDespesa);
+        document.getElementById("limparEntradasBtn").addEventListener("click", limparEntradas);
+        document.getElementById("limparDespesasBtn").addEventListener("click", limparDespesas);
+        document.getElementById("limparTudoBtn").addEventListener("click", limparTudo);
+        document.getElementById("resetarExemploBtn").addEventListener("click", carregarExemplo);
+        
+        // Atalhos de tecla Enter
+        const nomeInput = document.getElementById("nome");
+        const valorInput = document.getElementById("valor");
+        const descDesp = document.getElementById("descricaoDespesa");
+        const valorDesp = document.getElementById("valorDespesa");
+        
+        function submitEntrada(e) { if(e.key === "Enter") adicionarEntrada(); }
+        function submitDespesa(e) { if(e.key === "Enter") adicionarDespesa(); }
+        nomeInput.addEventListener("keypress", submitEntrada);
+        valorInput.addEventListener("keypress", submitEntrada);
+        descDesp.addEventListener("keypress", submitDespesa);
+        valorDesp.addEventListener("keypress", submitDespesa);
+        
+        configurarListenerMes();
+    }
+
+    // Recupera dados salvos ou inicia vazio
+    carregarStorage();   
+    if(entradas.length === 0 && despesas.length === 0) {
+        renderizarCompleto();
+    } else {
+        renderizarCompleto();
+    }
+    inicializarEventos();
+    window.addEventListener("load", () => {
+        renderizarCompleto();
+    });
+</script>
+</body>
+</html>
